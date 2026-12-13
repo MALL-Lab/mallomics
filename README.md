@@ -60,16 +60,15 @@ ruta <- datos("xdom_tt_conteos_geo")  # descarga con comprobación SHA-256
 `instalar()` y `comprobar()` aceptan una asignatura entera o una
 práctica concreta, por ejemplo `instalar("meab", practica = "B3")`.
 
-**XDOM**, 38 paquetes distintos:
+**XDOM**, 31 paquetes distintos:
 
 | Práctica | Paquetes | De Bioconductor |
 |:---------|---------:|----------------:|
 | P0       |        4 |               1 |
 | P1       |        7 |               4 |
-| P2       |        5 |               3 |
+| P2       |        4 |               2 |
 | P3       |        1 |               0 |
 | P4       |       19 |              10 |
-| P5       |       17 |               7 |
 | TT       |       12 |               5 |
 
 **MEAB**, 36 paquetes distintos:
@@ -89,7 +88,6 @@ práctica concreta, por ejemplo `instalar("meab", practica = "B3")`.
 |:---|:---|:---|:---|---:|:---|
 | xdom_tt_conteos_geo | xdom | TT | Conteos por gen de GSE62820 (Rsubread), 12 GFP y 5 HER2 en HMEC | 1 | Disponible |
 | xdom_p4_tcga_brca | xdom | P4 | TCGA-BRCA: conteos, datos clínicos y anotación de genes (hg38) | 770 | Pendiente de publicar |
-| xdom_p4_tcga_luad | xdom | P4 | TCGA-LUAD: conteos, datos clínicos y anotación de genes (hg38) | 376 | Pendiente de publicar |
 | meab_b1_datos | meab | B1 | Datos del boletín 1: conteos y metadatos de TCGA-BRCA, GSE21779 y parathyroidGenesSE | 123 | Pendiente de publicar |
 | meab_b4_tcga_coad | meab | B4 | TCGA-COAD: conteos y datos clínicos para el boletín 4 | 303 | Pendiente de publicar |
 | meab_arrancandos_datos | meab | arrancandos | Datos de los arrancandos: GSE1397 y GSE21779 | 72 | Pendiente de publicar |

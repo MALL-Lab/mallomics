@@ -26,7 +26,8 @@ test_that("paquetes devuelve una lista limpia para cada asignatura", {
 
 test_that("las prácticas tienen los paquetes esperados", {
   expect_true(all(c("DESeq2", "clusterProfiler", "TCGAbiolinks") %in% paquetes("xdom", "P4")$paquete))
-  expect_true(all(c("dada2", "phyloseq") %in% paquetes("xdom", "P5")$paquete))
+  expect_true(all(c("msigdbr", "enrichplot") %in% paquetes("xdom", "TT")$paquete))
+  expect_false("P5" %in% practicas("xdom"))
   expect_true(all(c("limma", "PCAtools") %in% paquetes("meab", "B3")$paquete))
   expect_true(all(c("P0", "P4", "TT") %in% practicas("xdom")))
   expect_true(all(c("B1", "B4") %in% practicas("meab")))

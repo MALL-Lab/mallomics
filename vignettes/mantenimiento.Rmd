@@ -34,7 +34,7 @@ Cada fila de `paquetes.csv` es una combinación de asignatura, práctica y paque
 ```
 
 - `asignatura` es `xdom` o `meab`, en minúsculas.
-- `practica` es el identificador que usan los enunciados: `P0` a `P5` y `TT` en XDOM, y `B0` a `B4` y `arrancandos` en MEAB. Uno nuevo aparece solo en `practicas()`.
+- `practica` es el identificador que usan los enunciados: `P0` a `P4` y `TT` en XDOM, y `B0` a `B4` y `arrancandos` en MEAB. Uno nuevo aparece solo en `practicas()`.
 - `fuente` es `CRAN` o `Bioconductor`. Para saber cuál es:
 
 ```{r}

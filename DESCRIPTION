@@ -1,6 +1,6 @@
 Package: mallomics
 Title: Entorno, plantillas y datos para la docencia de datos ómicos del MALL-Lab
-Version: 0.2.0
+Version: 0.2.1
 Authors@R:
     c(person("Carlos", "Fernandez-Lozano", , "carlos.fernandez@udc.es", role = c("aut", "cre")),
       person("Diego", "Fernández Edreira", , "diego.fedreira@udc.es", role = "aut"))

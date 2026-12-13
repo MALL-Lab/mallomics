@@ -1,7 +1,6 @@
 nombre,asignatura,practica,descripcion,fichero,bytes,sha256,url
 xdom_tt_conteos_geo,xdom,TT,"Conteos por gen de GSE62820 (Rsubread), 12 GFP y 5 HER2 en HMEC",GSE62820_GFP18_HER2_Rsubread_geneCounts.txt.gz,571252,0163cc5c86974d013ce2a6f90973136aab94aa3d0ec619878574e1e8bd812af4,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62820/suppl/GSE62820_GFP18_HER2_Rsubread_geneCounts.txt.gz
 xdom_p4_tcga_brca,xdom,P4,"TCGA-BRCA: conteos, datos clínicos y anotación de genes (hg38)",P4.TCGA-BRCA.RDS,770147183,5b028c89634a0d4452638c15287fdf3ca23b3aa8db333eaa059fe6802b5da941,
-xdom_p4_tcga_luad,xdom,P4,"TCGA-LUAD: conteos, datos clínicos y anotación de genes (hg38)",P4.TCGA-LUAD.RDS,376336952,89276c2685a7248abdd9c43629e1743c60c017c5f7360db64c4d14f21f605bd1,
 meab_b1_datos,meab,B1,"Datos del boletín 1: conteos y metadatos de TCGA-BRCA, GSE21779 y parathyroidGenesSE",Boletin1_datos.zip,123244956,567c27a31b460d74d0017a0a457a3154025251ca7b3bac273c2cc551e1a593c6,
 meab_b4_tcga_coad,meab,B4,"TCGA-COAD: conteos y datos clínicos para el boletín 4",B4.TCGA-COAD.RDS,302830452,ec03d3354942e77cf8490e0947d988aad299f4a023a4badeb8e5d12ac0be6b94,
 meab_arrancandos_datos,meab,arrancandos,"Datos de los arrancandos: GSE1397 y GSE21779",datos.zip,71573514,82035164ec237342cde819713d3cf326317bb0744fe2618b44312b48586a1fa6,

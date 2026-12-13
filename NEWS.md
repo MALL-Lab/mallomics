@@ -1,3 +1,9 @@
+# mallomics 0.2.1
+
+* XDOM deja de tener la P5 (análisis del microbioma): se retiran sus paquetes (`dada2`, `phyloseq`, `microbiome`, `vegan`, `ggfortify`) de la lista.
+* Se retira `FastqCleaner` de la P2, que ya no lo usa.
+* Se retira del catálogo de `datos()` el conjunto `xdom_p4_tcga_luad`, de la antigua entrega de la P4.
+
 # mallomics 0.2.0
 
 * Los paquetes de anotación `hgu133plus2cdf` y `hgu133acdf`, que `affy` instalaba al vuelo, se añaden a MEAB para que `instalar()` los deje puestos.
