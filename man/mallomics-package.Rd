@@ -25,5 +25,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Carlos Fernandez-Lozano \email{carlos.fernandez@udc.es}
 
+Authors:
+\itemize{
+  \item Diego Fernández Edreira \email{diego.fedreira@udc.es}
+}
+
 }
 \keyword{internal}
