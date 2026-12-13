@@ -1,6 +1,6 @@
 Package: mallomics
 Title: Entorno, plantillas y datos para la docencia de datos ómicos del MALL-Lab
-Version: 0.1.2
+Version: 0.2.0
 Authors@R:
     c(person("Carlos", "Fernandez-Lozano", , "carlos.fernandez@udc.es", role = c("aut", "cre")),
       person("Diego", "Fernández Edreira", , "diego.fedreira@udc.es", role = "aut"))
@@ -16,7 +16,6 @@ BugReports: https://github.com/MALL-Lab/mallomics/issues
 Encoding: UTF-8
 Language: es
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Depends: R (>= 4.5.0)
 Imports:
     tools,
@@ -28,3 +27,4 @@ Suggests:
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

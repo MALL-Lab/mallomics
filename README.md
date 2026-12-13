@@ -12,9 +12,9 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 [![License:
 MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 [![R
-4.5.2](https://img.shields.io/badge/R-4.5.2-276DC3.svg)](https://cran.r-project.org/bin/windows/base/old/4.5.2/)
+4.6.2](https://img.shields.io/badge/R-4.6.2-276DC3.svg)](https://cran.r-project.org/bin/windows/base/old/4.6.2/)
 [![Bioconductor
-3.22](https://img.shields.io/badge/Bioconductor-3.22-1A81C2.svg)](https://bioconductor.org/news/bioc_3_22_release/)
+3.24](https://img.shields.io/badge/Bioconductor-3.24-1A81C2.svg)](https://bioconductor.org/news/bioc_3_24_release/)
 <!-- badges: end -->
 
 Entorno, plantillas y datos para las asignaturas de datos ómicos del
@@ -30,10 +30,10 @@ aprende y se evalúa.
 
 ## Instalación
 
-El curso usa **R 4.5.2** con **Bioconductor 3.22**. Con otra serie de R
-(por ejemplo la 4.6) Bioconductor 3.22 no se puede instalar, así que
-instala primero esa versión de R. Los detalles para cada sistema están
-en [Primeros
+El curso usa **R 4.6.2** con **Bioconductor 3.24**. Con otra serie de R
+(por ejemplo la 4.7, prevista para la primavera de 2027) Bioconductor
+3.24 no se puede instalar, así que instala primero esa versión de R. Los
+detalles para cada sistema están en [Primeros
 pasos](https://mall-lab.r-universe.dev/articles/mallomics/primeros-pasos.html).
 
 ``` r
@@ -72,16 +72,16 @@ práctica concreta, por ejemplo `instalar("meab", practica = "B3")`.
 | P5       |       17 |               7 |
 | TT       |       12 |               5 |
 
-**MEAB**, 34 paquetes distintos:
+**MEAB**, 36 paquetes distintos:
 
 | Práctica    | Paquetes | De Bioconductor |
 |:------------|---------:|----------------:|
 | B0          |        5 |               1 |
-| B1          |       17 |              11 |
+| B1          |       18 |              12 |
 | B2          |        1 |               0 |
 | B3          |       15 |               6 |
 | B4          |       13 |               4 |
-| arrancandos |       16 |               7 |
+| arrancandos |       18 |               9 |
 
 ## Datos
 

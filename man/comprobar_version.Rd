@@ -15,8 +15,8 @@ curso. Si es \code{FALSE}, solo avisa.}
 }
 \description{
 Compara la versión de R en uso con la del curso. Una versión de parche
-distinta (por ejemplo 4.5.1) solo produce un aviso. Otra serie (por
-ejemplo 4.6) no admite Bioconductor 3.22.
+distinta (por ejemplo 4.6.1) solo produce un aviso. Otra serie (por
+ejemplo 4.7) no admite Bioconductor 3.24.
 }
 \examples{
 comprobar_version(parar = FALSE)

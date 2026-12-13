@@ -1,3 +1,8 @@
+# mallomics 0.2.0
+
+* Los paquetes de anotación `hgu133plus2cdf` y `hgu133acdf`, que `affy` instalaba al vuelo, se añaden a MEAB para que `instalar()` los deje puestos.
+* El curso 2026-27 pasa a R 4.6.2 con Bioconductor 3.24, las versiones vigentes al empezar el curso. `version_curso()`, los avisos de `comprobar_version()`, los tests y la documentación se actualizan a esas versiones.
+
 # mallomics 0.1.2
 
 * Diego Fernández Edreira se incorpora como autor.

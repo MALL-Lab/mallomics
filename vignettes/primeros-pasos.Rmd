@@ -15,13 +15,13 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 
 Esta guía sigue el orden de la primera práctica (P0 en XDOM, B0 en MEAB). Si algo falla, consulta [Problemas frecuentes](problemas-frecuentes.html).
 
-# 1. Instalar R 4.5.2
+# 1. Instalar R 4.6.2
 
-El curso usa R 4.5.2 con Bioconductor 3.22. Cada versión de Bioconductor funciona con una sola serie de R, así que **no vale la versión de R más reciente** (la 4.6 o posteriores), que es la que ofrece por defecto la web de R.
+El curso usa R 4.6.2 con Bioconductor 3.24, las versiones vigentes al empezar el curso. Cada versión de Bioconductor funciona con una sola serie de R, y la 3.24 necesita R 4.6. Si instalas R más adelante y la web ya ofrece la 4.7 (prevista para la primavera de 2027), usa los enlaces de la 4.6.2 que hay a continuación.
 
-- **Windows:** descarga el instalador de <https://cran.r-project.org/bin/windows/base/old/4.5.2/>. No hace falta Rtools para este curso.
-- **macOS:** en <https://cran.r-project.org/bin/macosx/>, busca en la lista de versiones anteriores la 4.5.2 que corresponda a tu procesador (Apple Silicon o Intel).
-- **Linux:** usa los paquetes de tu distribución si traen la 4.5, o instala la 4.5.2 desde <https://cran.r-project.org/src/base/R-4/>.
+- **Windows:** descarga el instalador de <https://cran.r-project.org/bin/windows/base/old/4.6.2/>. No hace falta Rtools para este curso.
+- **macOS:** en <https://cran.r-project.org/bin/macosx/>, descarga la 4.6.2 que corresponda a tu procesador (Apple Silicon o Intel). Si ya no es la actual, está en la lista de versiones anteriores.
+- **Linux:** usa los paquetes de tu distribución si traen la 4.6, o instala la 4.6.2 desde <https://cran.r-project.org/src/base/R-4/>.
 
 Si ya tienes otra versión, puedes conservarla. En RStudio se elige cuál usar en *Tools > Global Options > General > R version*.
 
@@ -63,8 +63,8 @@ comprobar("xdom")
 La salida tiene este aspecto (recortada):
 
 ```
-R 4.5.2 (curso: 4.5.2)
-Bioconductor 3.22 (curso: 3.22)
+R 4.6.2 (curso: 4.6.2)
+Bioconductor 3.24 (curso: 3.24)
 OK     AnnotationDbi          1.72.0       Bioconductor
 OK     DESeq2                 1.50.2       Bioconductor
 ...

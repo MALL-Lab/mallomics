@@ -16,8 +16,8 @@ library(mallomics)
 [![r-universe](https://mall-lab.r-universe.dev/mallomics/badges/version)](https://mall-lab.r-universe.dev/mallomics)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
-[![R 4.5.2](https://img.shields.io/badge/R-4.5.2-276DC3.svg)](https://cran.r-project.org/bin/windows/base/old/4.5.2/)
-[![Bioconductor 3.22](https://img.shields.io/badge/Bioconductor-3.22-1A81C2.svg)](https://bioconductor.org/news/bioc_3_22_release/)
+[![R 4.6.2](https://img.shields.io/badge/R-4.6.2-276DC3.svg)](https://cran.r-project.org/bin/windows/base/old/4.6.2/)
+[![Bioconductor 3.24](https://img.shields.io/badge/Bioconductor-3.24-1A81C2.svg)](https://bioconductor.org/news/bioc_3_24_release/)
 <!-- badges: end -->
 
 Entorno, plantillas y datos para las asignaturas de datos ómicos del [MALL-Lab](https://github.com/MALL-Lab) en la Universidade da Coruña: **XDOM** (Gestión de datos ómicos y modelización) y **MEAB** (Métodos estadísticos avanzados en bioinformática).
@@ -26,7 +26,7 @@ El paquete se ocupa de la logística de las prácticas: instalar y comprobar los
 
 ## Instalación
 
-El curso usa **R `r version_curso()$R`** con **Bioconductor `r version_curso()$bioc`**. Con otra serie de R (por ejemplo la 4.6) Bioconductor `r version_curso()$bioc` no se puede instalar, así que instala primero esa versión de R. Los detalles para cada sistema están en [Primeros pasos](https://mall-lab.r-universe.dev/articles/mallomics/primeros-pasos.html).
+El curso usa **R `r version_curso()$R`** con **Bioconductor `r version_curso()$bioc`**. Con otra serie de R (por ejemplo la 4.7, prevista para la primavera de 2027) Bioconductor `r version_curso()$bioc` no se puede instalar, así que instala primero esa versión de R. Los detalles para cada sistema están en [Primeros pasos](https://mall-lab.r-universe.dev/articles/mallomics/primeros-pasos.html).
 
 ```r
 install.packages("mallomics",

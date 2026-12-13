@@ -27,6 +27,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Carlos Fernandez-Lozano \email{carlos.fernandez@udc.es}
   \item Diego Fernández Edreira \email{diego.fedreira@udc.es}
 }
 

@@ -8,14 +8,14 @@
 #' @examples
 #' version_curso()
 version_curso <- function() {
-  list(R = "4.5.2", bioc = "3.22")
+  list(R = "4.6.2", bioc = "3.24")
 }
 
 #' Comprobar la versión de R
 #'
 #' Compara la versión de R en uso con la del curso. Una versión de parche
-#' distinta (por ejemplo 4.5.1) solo produce un aviso. Otra serie (por
-#' ejemplo 4.6) no admite Bioconductor 3.22.
+#' distinta (por ejemplo 4.6.1) solo produce un aviso. Otra serie (por
+#' ejemplo 4.7) no admite Bioconductor 3.24.
 #'
 #' @param parar Si es `TRUE`, da un error cuando la serie de R no es la del
 #'   curso. Si es `FALSE`, solo avisa.

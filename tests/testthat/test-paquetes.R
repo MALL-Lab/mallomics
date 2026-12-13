@@ -1,11 +1,11 @@
-test_that("version_curso fija R 4.5.2 y Bioconductor 3.22", {
+test_that("version_curso fija R 4.6.2 y Bioconductor 3.24", {
   v <- version_curso()
-  expect_identical(v$R, "4.5.2")
-  expect_identical(v$bioc, "3.22")
+  expect_identical(v$R, "4.6.2")
+  expect_identical(v$bioc, "3.24")
 })
 
 test_that("comprobar_version no avisa en la serie del curso", {
-  if (identical(getRversion()[1, 1:2], numeric_version("4.5"))) {
+  if (identical(getRversion()[1, 1:2], numeric_version(version_curso()$R)[1, 1:2])) {
     expect_true(suppressMessages(comprobar_version()))
   } else {
     expect_warning(comprobar_version(), "no es compatible")

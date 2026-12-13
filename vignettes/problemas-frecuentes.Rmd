@@ -17,15 +17,15 @@ Antes de preguntar, ejecuta `mallomics::comprobar()` con tu asignatura y copia l
 
 ## «Esa combinación no es compatible»
 
-Tienes otra serie de R, por ejemplo la 4.6. Cada versión de Bioconductor funciona con una sola serie de R, y la 3.22 del curso necesita R 4.5. Instala R 4.5.2 (enlaces en [Primeros pasos](primeros-pasos.html)). Puedes tener las dos versiones a la vez. En RStudio se elige cuál usar en *Tools > Global Options > General > R version*.
+Tienes otra serie de R, por ejemplo una 4.5 anterior o la 4.7. Cada versión de Bioconductor funciona con una sola serie de R, y la 3.24 del curso necesita R 4.6. Instala R 4.6.2 (enlaces en [Primeros pasos](primeros-pasos.html)). Puedes tener las dos versiones a la vez. En RStudio se elige cuál usar en *Tools > Global Options > General > R version*.
 
-## «Estás usando R 4.5.1» u otra versión de la serie 4.5
+## «Estás usando R 4.6.1» u otra versión de la serie 4.6
 
-Es solo un aviso. Cualquier R 4.5.x funciona con Bioconductor 3.22.
+Es solo un aviso. Cualquier R 4.6.x funciona con Bioconductor 3.24.
 
 ## Bioconductor dice que hay una versión más reciente
 
-`instalar()` fija siempre la versión 3.22 y no actualiza lo que ya tienes. Si BiocManager te pregunta si quieres actualizar paquetes, contesta que no (`n`). Cambiar de versión a mitad de curso puede hacer que el código de las prácticas dé otros resultados.
+`instalar()` fija siempre la versión 3.24 y no actualiza lo que ya tienes. Si BiocManager te pregunta si quieres actualizar paquetes, contesta que no (`n`). Cambiar de versión a mitad de curso puede hacer que el código de las prácticas dé otros resultados.
 
 # Paquetes
 
@@ -51,9 +51,9 @@ Está instalado pero no carga. Las causas habituales son tres:
 
 Puede aparecer el mensaje `no function found corresponding to methods exports from 'ORFik' for: 'organism'`. Es un aviso del propio paquete y no afecta a las prácticas.
 
-## «package was built under R version 4.5.3»
+## «package was built under R version 4.6.3»
 
-Es un aviso, no un error. El binario se compiló con otra versión de la serie 4.5 y funciona igual.
+Es un aviso, no un error. El binario se compiló con otra versión de la serie 4.6 y funciona igual.
 
 # Datos
 
