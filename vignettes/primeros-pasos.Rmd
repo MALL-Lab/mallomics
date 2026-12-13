@@ -1,0 +1,62 @@
+---
+title: "Primeros pasos con mallomics"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Primeros pasos con mallomics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+```
+
+`mallomics` prepara el entorno de R de las asignaturas de datos ómicos del MALL-Lab, XDOM y MEAB. Hace tres cosas: instalar y comprobar los paquetes, crear informes con la plantilla del curso y descargar los datos de las prácticas. No hace ningún análisis.
+
+# Versión de R
+
+El curso usa R 4.5.2 con Bioconductor 3.22. Si tienes otra serie de R (por ejemplo la 4.6), Bioconductor 3.22 no se puede instalar. Compruébalo así:
+
+```{r}
+mallomics::version_curso()
+mallomics::comprobar_version()
+```
+
+# Instalación del paquete
+
+```{r}
+install.packages("mallomics",
+                 repos = c("https://mall-lab.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+# Instalar y comprobar los paquetes de la asignatura
+
+```{r}
+library(mallomics)
+practicas("xdom")
+paquetes("xdom", "P4")
+
+instalar("xdom")           # toda la asignatura
+instalar("meab", "B1")     # solo una práctica
+comprobar("xdom")          # estado paquete por paquete
+```
+
+`instalar()` no actualiza los paquetes que ya tienes, para no cambiar versiones a mitad de curso. `comprobar()` dice para cada paquete si está bien (`OK`), si falta (`FALTA`) o si está instalado pero no carga (`ERROR`).
+
+# Informe con la plantilla del curso
+
+```{r}
+nuevo_informe("P0_informe.Rmd")
+```
+
+En RStudio está también en *File > New File > R Markdown > From Template > Informe de prácticas (MALL-Lab)*.
+
+# Datos de las prácticas
+
+```{r}
+datos_disponibles("xdom")
+ruta <- datos("xdom_tt_conteos_geo")
+conteos <- read.delim(ruta, row.names = 1)
+```
+
+La primera vez se descarga y se comprueba la huella SHA-256 del fichero. Las siguientes se usa la copia guardada. `datos()` devuelve la ruta, no el objeto: leerlo es parte de la práctica.

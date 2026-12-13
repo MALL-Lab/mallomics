@@ -1,0 +1,29 @@
+Package: mallomics
+Title: Entorno, plantillas y datos para la docencia de datos ómicos del MALL-Lab
+Version: 0.1.0
+Authors@R:
+    person("Carlos", "Fernandez-Lozano", , "carlos.fernandez@udc.es", role = c("aut", "cre"))
+Description: Prepara el entorno de R de las asignaturas de datos ómicos del
+    MALL-Lab (Universidade da Coruña), XDOM y MEAB. Instala y comprueba los
+    paquetes de cada práctica con las versiones fijadas del curso, ofrece la
+    plantilla de informe en R Markdown y descarga los datos de las prácticas
+    comprobando su integridad. No contiene funciones de análisis, que son
+    parte de lo que se evalúa.
+License: MIT + file LICENSE
+URL: https://github.com/MALL-Lab/mallomics, https://mall-lab.r-universe.dev/mallomics
+BugReports: https://github.com/MALL-Lab/mallomics/issues
+Encoding: UTF-8
+Language: es
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: R (>= 4.5.0)
+Imports:
+    tools,
+    utils
+Suggests:
+    BiocManager,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3

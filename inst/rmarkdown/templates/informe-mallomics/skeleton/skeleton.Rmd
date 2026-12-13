@@ -1,0 +1,64 @@
+---
+title: "Asignatura"
+subtitle: "Práctica o hito"
+author: "Nombres de las personas del grupo"
+date: "`r format(Sys.time(), '%d/%m/%Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: show
+  pdf_document:
+    toc: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+# Opciones comunes para todos los chunks
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.align = "center", fig.width = 7, fig.height = 5)
+
+# Semilla fija: cualquier paso aleatorio (muestreo, permutaciones, GSEA)
+# debe dar lo mismo cada vez que se compila. Indicad su valor en el texto.
+set.seed(2027)
+```
+
+```{r paquetes}
+# Cargad aquí todos los paquetes que use el informe, y solo esos
+library(ggplot2)
+```
+
+# Objetivo
+
+Qué se pide en esta práctica y qué pregunta se quiere responder.
+
+# Datos
+
+De dónde salen los datos (base de datos, identificador de acceso, versión) y cómo se cargan. Usad rutas relativas a este fichero, nunca rutas de vuestro equipo como `C:/Users/...`.
+
+```{r datos}
+# datos <- readRDS("datos/mi_fichero.RDS")
+```
+
+# Análisis
+
+Cada paso con su código y una explicación de por qué se hace así. Los cálculos que tarden mucho se pueden guardar con `cache = TRUE` en las opciones del chunk, o con `saveRDS()` y `readRDS()`.
+
+```{r analisis}
+
+```
+
+# Resultados y discusión
+
+Qué muestran las figuras y las tablas, qué limitaciones tiene el análisis y qué conclusiones se pueden sacar.
+
+# Referencias
+
+Artículos, documentación de las herramientas y bases de datos consultadas.
+
+# Información de sesión
+
+```{r sesion}
+sessionInfo()
+```

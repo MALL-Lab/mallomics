@@ -1,0 +1,5 @@
+name: Informe de prácticas (MALL-Lab)
+description: >
+  Plantilla de informe reproducible para las prácticas y el trabajo tutelado
+  de XDOM y MEAB.
+create_dir: false
