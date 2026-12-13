@@ -1,0 +1,103 @@
+---
+title: "Mantenimiento"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Mantenimiento}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+```
+
+Esta guía es para el profesorado que mantiene el paquete. Todo el contenido que cambia de un curso a otro está en dos ficheros CSV y en una función, sin tocar el resto del código.
+
+| Qué cambia | Dónde |
+|---|---|
+| Paquetes de cada práctica | `inst/extdata/paquetes.csv` |
+| Conjuntos de datos | `inst/extdata/datos.csv` |
+| Versiones de R y Bioconductor | `version_curso()` en `R/version.R` |
+| Plantilla de informe | `inst/rmarkdown/templates/informe-mallomics/skeleton/skeleton.Rmd` |
+
+# Principio de diseño
+
+El paquete resuelve logística: entorno, plantillas y datos. No debe tener funciones que hagan parte del análisis (leer una salida de featureCounts, montar un `DESeqDataSet`, hacer un GSEA), porque eso es lo que se evalúa en las prácticas.
+
+# Añadir o quitar un paquete de una práctica
+
+Cada fila de `paquetes.csv` es una combinación de asignatura, práctica y paquete, con su fuente:
+
+```
+"asignatura","practica","paquete","fuente"
+"xdom","P4","DESeq2","Bioconductor"
+```
+
+- `asignatura` es `xdom` o `meab`, en minúsculas.
+- `practica` es el identificador que usan los enunciados: `P0` a `P5` y `TT` en XDOM, y `B0` a `B4` y `arrancandos` en MEAB. Uno nuevo aparece solo en `practicas()`.
+- `fuente` es `CRAN` o `Bioconductor`. Para saber cuál es:
+
+```{r}
+r <- BiocManager::repositories(version = mallomics::version_curso()$bioc)
+"PCAtools" %in% rownames(available.packages(repos = r["CRAN"]))  # TRUE si es de CRAN
+```
+
+Los tests comprueban que no hay fuentes desconocidas ni filas repetidas.
+
+# Registrar un conjunto de datos
+
+1. Calcula la huella SHA-256 y el tamaño del fichero:
+
+    ```{r}
+    f <- "P4.TCGA-BRCA.RDS"
+    tools::sha256sum(f)
+    file.size(f)
+    ```
+
+2. Súbelo a un sitio con dirección estable. Para datos propios o derivados, lo recomendable es Zenodo, porque da un DOI y no cambia el fichero. Para datos públicos que ya tienen una dirección estable (GEO, ENA), se usa esa.
+3. Añade una fila a `datos.csv` con `nombre`, `asignatura`, `practica`, `descripcion`, `fichero`, `bytes`, `sha256` y `url`. Si aún no está subido, deja `url` vacía. El conjunto aparecerá como pendiente y `datos()` remitirá a Moodle.
+4. Comprueba la descarga real antes de publicar:
+
+    ```{r}
+    devtools::load_all()
+    datos("nuevo_conjunto", carpeta = tempfile())
+    ```
+
+El nombre sigue el patrón `asignatura_practica_contenido`, en minúsculas y sin espacios. Una vez publicado no se cambia, porque los enunciados lo citan.
+
+# Comprobar y publicar una versión
+
+1. Comprueba en local:
+
+    ```{r}
+    devtools::document()
+    devtools::build_readme()   # regenera README.md desde README.Rmd
+    devtools::check()
+    ```
+
+2. Sube la versión en `DESCRIPTION` y anota el cambio en `NEWS.md`:
+    - Corrección o cambio en las listas de paquetes o datos: tercer número (0.1.0 a 0.1.1).
+    - Función nueva o cambio de curso: segundo número (0.1.1 a 0.2.0).
+3. Haz commit y sube a `main`. GitHub Actions ejecuta `R CMD check` en Windows, macOS y Linux.
+4. r-universe compila la versión nueva de forma automática a partir de `main`, normalmente en menos de una hora. El badge de r-universe del README muestra la versión publicada.
+
+El alumnado recibe la versión nueva al reinstalar o con `update.packages(repos = "https://mall-lab.r-universe.dev")`. Avisad en Moodle si el cambio les afecta.
+
+# Preparar un curso nuevo
+
+1. Decide las versiones de R y Bioconductor. Conviene fijarlas antes de empezar el curso y no cambiarlas hasta el final. Bioconductor publica una versión en primavera y otra en otoño, cada una para una serie de R concreta.
+2. Actualiza `version_curso()` y el enlace al instalador antiguo de R en `comprobar_version()`.
+3. Revisa `paquetes.csv` con los enunciados nuevos y comprueba la instalación completa en un equipo limpio:
+
+    ```{r}
+    mallomics::instalar("xdom")
+    mallomics::comprobar("xdom")
+    ```
+
+4. Actualiza los badges de R y Bioconductor del README y publica una versión nueva (segundo número).
+
+# Dónde vive cada cosa
+
+- Código: <https://github.com/MALL-Lab/mallomics>
+- Registro de r-universe: <https://github.com/MALL-Lab/mall-lab.r-universe.dev>. Su `packages.json` lista los paquetes que publica la organización.
+- Paquetes compilados y documentación: <https://mall-lab.r-universe.dev>

@@ -1,0 +1,90 @@
+---
+title: "Problemas frecuentes"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Problemas frecuentes}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+```
+
+Antes de preguntar, ejecuta `mallomics::comprobar()` con tu asignatura y copia la salida completa en tu consulta. Casi siempre basta para ver qué pasa.
+
+# Versión de R
+
+## «Esa combinación no es compatible»
+
+Tienes otra serie de R, por ejemplo la 4.6. Cada versión de Bioconductor funciona con una sola serie de R, y la 3.22 del curso necesita R 4.5. Instala R 4.5.2 (enlaces en [Primeros pasos](primeros-pasos.html)). Puedes tener las dos versiones a la vez. En RStudio se elige cuál usar en *Tools > Global Options > General > R version*.
+
+## «Estás usando R 4.5.1» u otra versión de la serie 4.5
+
+Es solo un aviso. Cualquier R 4.5.x funciona con Bioconductor 3.22.
+
+## Bioconductor dice que hay una versión más reciente
+
+`instalar()` fija siempre la versión 3.22 y no actualiza lo que ya tienes. Si BiocManager te pregunta si quieres actualizar paquetes, contesta que no (`n`). Cambiar de versión a mitad de curso puede hacer que el código de las prácticas dé otros resultados.
+
+# Paquetes
+
+## `comprobar()` marca un paquete como `FALTA`
+
+No está instalado. `comprobar()` te muestra al final la llamada exacta a `instalar()`. Si la instalación de ese paquete falla, lee el primer error del mensaje, no el último. Suele decir qué dependencia no se pudo instalar.
+
+## `comprobar()` marca un paquete como `ERROR`
+
+Está instalado pero no carga. Las causas habituales son tres:
+
+1. **Instalación a medias en Windows.** Si se instaló con R abierto y ese paquete cargado, Windows bloquea sus ficheros. Cierra todas las sesiones de R y RStudio, abre una nueva sin cargar nada y repite con `instalar(..., reinstalar = TRUE)`.
+2. **Una dependencia con otra versión.** El detalle del error aparece en la columna `detalle` del resultado:
+
+    ```{r}
+    x <- mallomics::comprobar("xdom")
+    x[x$estado == "ERROR", c("paquete", "detalle")]
+    ```
+
+3. **Paquetes de un curso anterior en la misma librería.** Comprueba con `.libPaths()` qué carpetas usa R. Si hay restos de otra versión, lo más limpio es reinstalar lo que marque `ERROR`.
+
+## Un aviso al cargar `ORFik`
+
+Puede aparecer el mensaje `no function found corresponding to methods exports from 'ORFik' for: 'organism'`. Es un aviso del propio paquete y no afecta a las prácticas.
+
+## «package was built under R version 4.5.3»
+
+Es un aviso, no un error. El binario se compiló con otra versión de la serie 4.5 y funciona igual.
+
+# Datos
+
+## La descarga se corta o tarda mucho
+
+`datos()` amplía el tiempo de espera a una hora, pero una red inestable puede cortar ficheros grandes. Si el fichero llega incompleto, `datos()` lo detecta por su huella SHA-256, lo descarta y te pide repetir. Repite la llamada, mejor desde la red de la universidad. No se guarda nunca un fichero que no haya pasado la comprobación.
+
+## «todavía no tiene dirección de descarga»
+
+Ese conjunto está registrado pero aún no se ha publicado. Usa el fichero que se da en Moodle para esa práctica.
+
+## Dónde se guardan los datos y cómo vaciar la caché
+
+Por defecto, en la carpeta de caché de tu usuario:
+
+```{r}
+tools::R_user_dir("mallomics", "cache")
+```
+
+Para liberar espacio, se puede borrar esa carpeta entera. La próxima llamada a `datos()` vuelve a descargar lo que haga falta. Si prefieres guardar los datos junto a la práctica, usa el argumento `carpeta`:
+
+```{r}
+ruta <- mallomics::datos("xdom_tt_conteos_geo", carpeta = "datos")
+```
+
+# Plantilla de informe
+
+## No aparece en RStudio
+
+Reinicia RStudio después de instalar `mallomics`. La plantilla está en *File > New File > R Markdown > From Template > Informe de prácticas (MALL-Lab)*. También se puede crear sin RStudio con `mallomics::nuevo_informe("informe.Rmd")`.
+
+## El informe no compila a PDF
+
+Para PDF hace falta LaTeX. La forma más sencilla es `tinytex::install_tinytex()`. Mientras tanto, compila a HTML, que no necesita nada más.

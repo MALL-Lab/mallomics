@@ -1,0 +1,100 @@
+---
+output: github_document
+---
+
+<!-- README.md se genera desde README.Rmd. Edita este fichero y compílalo con devtools::build_readme() -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", echo = FALSE)
+library(mallomics)
+```
+
+# mallomics
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/MALL-Lab/mallomics/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MALL-Lab/mallomics/actions/workflows/R-CMD-check.yaml)
+[![r-universe](https://mall-lab.r-universe.dev/mallomics/badges/version)](https://mall-lab.r-universe.dev/mallomics)
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![R 4.5.2](https://img.shields.io/badge/R-4.5.2-276DC3.svg)](https://cran.r-project.org/bin/windows/base/old/4.5.2/)
+[![Bioconductor 3.22](https://img.shields.io/badge/Bioconductor-3.22-1A81C2.svg)](https://bioconductor.org/news/bioc_3_22_release/)
+<!-- badges: end -->
+
+Entorno, plantillas y datos para las asignaturas de datos ómicos del [MALL-Lab](https://github.com/MALL-Lab) en la Universidade da Coruña: **XDOM** (Gestión de datos ómicos y modelización) y **MEAB** (Métodos estadísticos avanzados en bioinformática).
+
+El paquete se ocupa de la logística de las prácticas: instalar y comprobar los paquetes de R, empezar los informes con una plantilla común y descargar los datos comprobando que llegan completos. **No contiene funciones de análisis**, porque el análisis es lo que se aprende y se evalúa.
+
+## Instalación
+
+El curso usa **R `r version_curso()$R`** con **Bioconductor `r version_curso()$bioc`**. Con otra serie de R (por ejemplo la 4.6) Bioconductor `r version_curso()$bioc` no se puede instalar, así que instala primero esa versión de R. Los detalles para cada sistema están en [Primeros pasos](https://mall-lab.r-universe.dev/articles/mallomics/primeros-pasos.html).
+
+```r
+install.packages("mallomics",
+                 repos = c("https://mall-lab.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+r-universe ofrece binarios para Windows y macOS, así que no hace falta Rtools.
+
+## Uso
+
+```r
+library(mallomics)
+
+instalar("xdom")                      # instala lo que falte de la asignatura
+comprobar("xdom")                     # estado de cada paquete: OK, FALTA o ERROR
+nuevo_informe("P0_informe.Rmd")       # informe con la plantilla del curso
+ruta <- datos("xdom_tt_conteos_geo")  # descarga con comprobación SHA-256
+```
+
+## Prácticas
+
+`instalar()` y `comprobar()` aceptan una asignatura entera o una práctica concreta, por ejemplo `instalar("meab", practica = "B3")`.
+
+```{r tabla-practicas}
+f <- function(a) {
+  r <- do.call(rbind, lapply(practicas(a), function(p) {
+    x <- paquetes(a, p)
+    data.frame(Práctica = p, Paquetes = nrow(x),
+               `De Bioconductor` = sum(x$fuente == "Bioconductor"), check.names = FALSE)
+  }))
+  r <- r[order(nchar(r$Práctica) > 3, r$Práctica), , drop = FALSE]
+  rownames(r) <- NULL
+  r
+}
+```
+
+**XDOM**, `r nrow(paquetes("xdom"))` paquetes distintos:
+
+```{r tabla-xdom}
+knitr::kable(f("xdom"))
+```
+
+**MEAB**, `r nrow(paquetes("meab"))` paquetes distintos:
+
+```{r tabla-meab}
+knitr::kable(f("meab"))
+```
+
+## Datos
+
+```{r tabla-datos}
+d <- datos_disponibles()
+d$Estado <- ifelse(d$disponible, "Disponible", "Pendiente de publicar")
+d$MB <- ifelse(is.na(d$mb), "", as.character(d$mb))
+knitr::kable(d[, c("nombre", "asignatura", "practica", "descripcion", "MB", "Estado")],
+             col.names = c("Nombre", "Asignatura", "Práctica", "Descripción", "MB", "Estado"),
+             align = "llllrl")
+```
+
+Los conjuntos pendientes ya tienen registrada su huella SHA-256. Mientras no tengan dirección de descarga, se usan los ficheros que se dan en Moodle.
+
+## Documentación
+
+- [Primeros pasos](https://mall-lab.r-universe.dev/articles/mallomics/primeros-pasos.html): instalar R, preparar el entorno y entregar la comprobación.
+- [Problemas frecuentes](https://mall-lab.r-universe.dev/articles/mallomics/problemas-frecuentes.html): versiones de R, paquetes que no cargan, descargas y caché.
+- [Mantenimiento](https://mall-lab.r-universe.dev/articles/mallomics/mantenimiento.html): para el profesorado. Añadir paquetes o datos, publicar versiones y preparar un curso nuevo.
+- [Manual de referencia](https://mall-lab.r-universe.dev/mallomics/doc/manual.html) y [novedades](NEWS.md).
+
+## Contacto
+
+Las dudas de las prácticas se resuelven en clase, en tutorías o en el foro de Moodle. Los errores del paquete se pueden comunicar en las [incidencias del repositorio](https://github.com/MALL-Lab/mallomics/issues).

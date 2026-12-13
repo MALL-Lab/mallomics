@@ -13,45 +13,87 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 
 `mallomics` prepara el entorno de R de las asignaturas de datos ómicos del MALL-Lab, XDOM y MEAB. Hace tres cosas: instalar y comprobar los paquetes, crear informes con la plantilla del curso y descargar los datos de las prácticas. No hace ningún análisis.
 
-# Versión de R
+Esta guía sigue el orden de la primera práctica (P0 en XDOM, B0 en MEAB). Si algo falla, consulta [Problemas frecuentes](problemas-frecuentes.html).
 
-El curso usa R 4.5.2 con Bioconductor 3.22. Si tienes otra serie de R (por ejemplo la 4.6), Bioconductor 3.22 no se puede instalar. Compruébalo así:
+# 1. Instalar R 4.5.2
 
-```{r}
-mallomics::version_curso()
-mallomics::comprobar_version()
-```
+El curso usa R 4.5.2 con Bioconductor 3.22. Cada versión de Bioconductor funciona con una sola serie de R, así que **no vale la versión de R más reciente** (la 4.6 o posteriores), que es la que ofrece por defecto la web de R.
 
-# Instalación del paquete
+- **Windows:** descarga el instalador de <https://cran.r-project.org/bin/windows/base/old/4.5.2/>. No hace falta Rtools para este curso.
+- **macOS:** en <https://cran.r-project.org/bin/macosx/>, busca en la lista de versiones anteriores la 4.5.2 que corresponda a tu procesador (Apple Silicon o Intel).
+- **Linux:** usa los paquetes de tu distribución si traen la 4.5, o instala la 4.5.2 desde <https://cran.r-project.org/src/base/R-4/>.
+
+Si ya tienes otra versión, puedes conservarla. En RStudio se elige cuál usar en *Tools > Global Options > General > R version*.
+
+Instala también [RStudio](https://posit.co/download/rstudio-desktop/) o el editor que prefieras.
+
+# 2. Instalar mallomics
 
 ```{r}
 install.packages("mallomics",
                  repos = c("https://mall-lab.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
-# Instalar y comprobar los paquetes de la asignatura
+Comprueba que la versión de R es la del curso:
+
+```{r}
+mallomics::version_curso()
+mallomics::comprobar_version()
+```
+
+# 3. Instalar los paquetes de la asignatura
 
 ```{r}
 library(mallomics)
-practicas("xdom")
-paquetes("xdom", "P4")
+practicas("xdom")          # prácticas que conoce el paquete
+paquetes("xdom", "P4")     # qué paquetes usa una práctica
 
 instalar("xdom")           # toda la asignatura
-instalar("meab", "B1")     # solo una práctica
-comprobar("xdom")          # estado paquete por paquete
+instalar("meab", "B1")     # o solo una práctica
 ```
 
-`instalar()` no actualiza los paquetes que ya tienes, para no cambiar versiones a mitad de curso. `comprobar()` dice para cada paquete si está bien (`OK`), si falta (`FALTA`) o si está instalado pero no carga (`ERROR`).
+La primera instalación completa puede tardar entre 15 y 40 minutos, según el equipo y la red. `instalar()` no actualiza los paquetes que ya tienes, para no cambiar versiones a mitad de curso.
 
-# Informe con la plantilla del curso
+# 4. Comprobar el entorno
+
+```{r}
+comprobar("xdom")
+```
+
+La salida tiene este aspecto (recortada):
+
+```
+R 4.5.2 (curso: 4.5.2)
+Bioconductor 3.22 (curso: 3.22)
+OK     AnnotationDbi          1.72.0       Bioconductor
+OK     DESeq2                 1.50.2       Bioconductor
+...
+OK     tidyverse              2.0.0        CRAN
+
+Resumen: 38 OK, 0 sin instalar, 0 con error al cargar.
+```
+
+Cada paquete aparece como `OK` (instalado y carga), `FALTA` (sin instalar) o `ERROR` (instalado, pero no carga). Si hay alguno en `FALTA`, la última línea te dice qué llamada a `instalar()` lanzar.
+
+**Qué se entrega en la P0 o el B0:** un informe hecho con la plantilla del curso (paso siguiente) que incluya un chunk con `mallomics::comprobar()` para tu asignatura y, al final, `sessionInfo()`. El resumen debe salir sin paquetes en `FALTA` ni en `ERROR`. Si no lo consigues, entrégalo igualmente con la salida y pregunta en clase.
+
+# 5. Crear un informe con la plantilla del curso
 
 ```{r}
 nuevo_informe("P0_informe.Rmd")
 ```
 
-En RStudio está también en *File > New File > R Markdown > From Template > Informe de prácticas (MALL-Lab)*.
+En RStudio está también en *File > New File > R Markdown > From Template > Informe de prácticas (MALL-Lab)*. Reinicia RStudio tras instalar `mallomics` si no aparece.
 
-# Datos de las prácticas
+La plantilla ya trae lo que se pide en todas las entregas:
+
+- Título, autoría y fecha automática.
+- Una semilla fija con `set.seed()`, para que todo lo aleatorio dé lo mismo al recompilar.
+- Recordatorio de usar rutas relativas, nunca rutas de tu equipo.
+- Secciones de objetivo, datos, análisis, resultados y discusión, y referencias.
+- `sessionInfo()` al final.
+
+# 6. Descargar los datos de una práctica
 
 ```{r}
 datos_disponibles("xdom")
@@ -59,4 +101,4 @@ ruta <- datos("xdom_tt_conteos_geo")
 conteos <- read.delim(ruta, row.names = 1)
 ```
 
-La primera vez se descarga y se comprueba la huella SHA-256 del fichero. Las siguientes se usa la copia guardada. `datos()` devuelve la ruta, no el objeto: leerlo es parte de la práctica.
+La primera vez se descarga el fichero y se comprueba su huella SHA-256. Las siguientes veces se usa la copia guardada, sin descargar nada. `datos()` devuelve la ruta y no el objeto, porque leerlo es parte de la práctica. Los conjuntos que aparecen como pendientes se siguen dando en Moodle.
